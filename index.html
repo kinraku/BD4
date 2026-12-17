@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник путешествий — Лабораторная работа №4</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Дневник путешествий</h1>
+        <h2>Лабораторная работа №4 — репликация PostgreSQL с Patroni</h2>
+
+        <section class="info-card">
+            <p><b>Добавление записи:</b> primary через HAProxy, порт 5432</p>
+            <p><b>Просмотр записей:</b> реплики через HAProxy, порт 5433</p>
+            {% if is_replica is sameas true %}
+                <p class="status replica">Чтение обслуживает реплика PostgreSQL</p>
+            {% elif is_replica is sameas false %}
+                <p class="status primary">HAProxy направил чтение на primary: проверьте пул реплик</p>
+            {% endif %}
+        </section>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <section class="section">
+            <h3>Добавить путешествие</h3>
+            <form action="/api/entries" method="post">
+                <label>Место
+                    <input type="text" name="destination" maxlength="120" placeholder="Например, Казань" required>
+                </label>
+                <label>Название заметки
+                    <input type="text" name="title" maxlength="160" placeholder="Выходные в городе" required>
+                </label>
+                <label>Заметки
+                    <textarea name="notes" rows="3" placeholder="Что стоит запомнить?"></textarea>
+                </label>
+                <button type="submit">Сохранить на primary</button>
+            </form>
+        </section>
+
+        <section class="section">
+            <h3>Последние записи (чтение с реплик)</h3>
+            <div class="entries">
+                {% for entry in entries %}
+                <article class="entry">
+                    <div class="entry-heading">
+                        <strong>{{ entry.title }}</strong>
+                        <span class="destination">{{ entry.destination }}</span>
+                    </div>
+                    {% if entry.notes %}<p>{{ entry.notes }}</p>{% endif %}
+                    <small>Запись №{{ entry.id }} · {{ entry.created_at.strftime("%Y-%m-%d %H:%M:%S %Z") }}</small>
+                </article>
+                {% else %}
+                <p class="empty">Пока нет записей. Добавьте первое путешествие выше.</p>
+                {% endfor %}
+            </div>
+            <a class="btn refresh" href="/">Обновить список</a>
+        </section>
+    </main>
+</body>
+</html>

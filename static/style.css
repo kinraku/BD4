@@ -1,0 +1,139 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 30px 15px;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 26px;
+}
+
+h2 {
+    color: #7f8c8d;
+    font-size: 18px;
+    margin-top: -8px;
+    margin-bottom: 25px;
+    font-weight: normal;
+}
+
+.info-card {
+    background: #edf2f7;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 25px;
+}
+
+.info-card p {
+    margin: 6px 0;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.status.replica {
+    color: #22543d;
+}
+
+.status.primary, .error {
+    color: #9b2c2c;
+}
+
+.section {
+    margin: 24px 0;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+input, textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font: inherit;
+}
+
+button, .btn {
+    display: inline-block;
+    width: fit-content;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #3182ce;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    background: #2b6cb0;
+}
+
+.btn.refresh {
+    margin-top: 10px;
+    background: #38a169;
+}
+
+.entries {
+    display: grid;
+    gap: 12px;
+}
+
+.entry {
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.entry-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.destination {
+    color: #4a5568;
+}
+
+.entry p {
+    white-space: pre-wrap;
+}
+
+.entry small, .empty {
+    color: #718096;
+}
+
+@media (max-width: 560px) {
+    .container {
+        padding: 20px;
+    }
+
+    .entry-heading {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
